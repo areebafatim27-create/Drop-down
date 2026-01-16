@@ -1,0 +1,52 @@
+<html>
+
+<head>
+    <title>Data-driven dropdowns</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
+        integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+</head>
+
+<body>
+    <select id="country">Country
+        <option>Select Country</option>
+    </select>
+    <select id="City">City
+        <option>Select city</option>
+    </select>
+    <script>
+        $(document).ready(function () {
+            let DD = [
+                {
+                    Country: "Pakistan",
+                    Cities: ["Karachi", "Islamabad", "Hyderabad"],
+                },
+                {
+                    Country: "Iran",
+                    Cities: ["Tehran", "Albroz", "Mashad"],
+                },
+                {
+                    Country: "USA",
+                    Cities: ["California", "Texas", "Ohio"],
+                },
+                {
+                    Country: "India",
+                    Cities: ["Mumbai", "Delhi", "Hyderabad"],
+
+                },
+            ];
+            $.each(DD, function (index, value) {
+                $("#country").append(`<option value="${index}">${value.Country}</option>`)
+            })
+            $("#country").on("change", function () {
+                let CV = $(this).val();
+                $("#City").empty();
+                $.each(DD[CV].Cities, function (i, City) {
+                    $("#City").append(`<option>${City}</option>`)
+                })
+            })
+        });
+    </script>
+</body>
+
+</html>
